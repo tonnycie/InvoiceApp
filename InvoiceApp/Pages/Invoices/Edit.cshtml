@@ -1,0 +1,192 @@
+﻿@page
+@model InvoiceApp.Pages.Invoices.EditModel
+@{
+}
+
+
+
+
+
+
+<h2 class="text-center mb-3">Create New Invoice</h2>
+
+
+@if(Model.successMessage.Length > 0)
+{
+    <div class=" alert alert-success alert-dismissible fade show" role="alert">
+        <strong>@Model.successMessage</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+
+<form method="post">
+    <div class="row g-2 mb-3">
+        <div class="col-lg-6">
+
+
+            <div class="card h-100">
+
+                <div class="card-header">
+                    Invoice Details
+                    </div>
+
+                  <div class=" card-body">
+                    <div class="row mb-3">
+                        <label class="col-sm-4 col-form-label">Invoice Id</label>
+                        <div class=" col-sm-8">
+                            <input class="form-control-plaintext" readonly value="@Model.Invoice.Id" />
+
+                        </div>
+                    </div>
+
+
+
+                      <div class="row mb-3">
+                          <label class="col-sm-4 col-form-label">Invoice No</label>
+                          <div class=" col-sm-8">
+                            <input class="form-control" asp-for="InvoiceDto.Number" />
+                            <span asp-validation-for="InvoiceDto.Number"class=" text-bg-danger"></span>
+                          </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-4 col-form-label">Payment Status</label>
+                        <div class=" col-sm-8">
+                            <select class="form-select"asp-for="InvoiceDto.Status">
+                                <option value="Pending">Pending</option>
+                                <option value="Paid">Paid</option>
+                            </select>
+                            <span asp-validation-for="InvoiceDto.Status" class=" text-bg-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-4 col-form-label">Issue Date</label>
+                        <div class=" col-sm-8">
+                            <input class="form-control" type="date" asp-for="InvoiceDto.IssueDate" />
+                            <span asp-validation-for="InvoiceDto.IssueDate" class=" text-bg-danger"></span>
+                        </div>
+                    </div>
+                        
+                    <div class="row mb-3">
+                        <label class="col-sm-4 col-form-label">Due Date</label>
+                        <div class=" col-sm-8">
+                            <input class="form-control" type="date" asp-for="InvoiceDto.DueDate" />
+                            <span asp-validation-for="InvoiceDto.DueDate" class=" text-bg-danger"></span>
+                        </div>
+                    </div>
+
+                        
+                           
+
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class=" card h-100">
+                <div class=" card-header">
+                    Client Details
+                </div>
+                <div class=" card-body">
+
+                    <div class="row mb-3">
+                        <label class="col-sm-4 col-form-label">Client</label>
+                        <div class=" col-sm-8">
+                            <input class="form-control" asp-for="InvoiceDto.ClientName" />
+                            <span asp-validation-for="InvoiceDto.ClientName" class=" text-bg-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-4 col-form-label">Email</label>
+                        <div class=" col-sm-8">
+                            <input class="form-control" asp-for="InvoiceDto.Email" />
+                            <span asp-validation-for="InvoiceDto.Email" class=" text-bg-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-4 col-form-label">Phone</label>
+                        <div class=" col-sm-8">
+                            <input class="form-control" asp-for="InvoiceDto.Phone" />
+                            <span asp-validation-for="InvoiceDto.Phone" class=" text-bg-danger"></span>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-4 col-form-label">Adress</label>
+                        <div class=" col-sm-8">
+                            <input class="form-control" asp-for="InvoiceDto.Address" />
+                            <span asp-validation-for="InvoiceDto.Address" class=" text-bg-danger"></span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    
+    <div class=" card mb-3">
+            <div class=" card-header">
+                Service Details
+            </div>
+            <div class=" card-body">
+
+                <div class=" row g-2">
+                <div class=" col-lg-6">
+                    <label class=" form-label">Service</label>
+                    <input class=" form-control" asp-for="InvoiceDto.Service" />
+                    <span asp-validation-for="InvoiceDto.Service" class=" text-bg-danger"></span>
+                </div>
+
+
+                <div class=" col-lg-2 col-sm-4">
+                    <label class=" form-label">Quantity</label>
+                    <input class=" form-control" asp-for="InvoiceDto.Quantity" id="quantityInput" />
+                    <span asp-validation-for="InvoiceDto.Quantity" class=" text-bg-danger"></span>
+                </div>
+
+                <div class=" col-lg-2 col-sm-4">                    
+                     <label class=" form-label">Unit Price</label>
+                     <input class=" form-control" asp-for="InvoiceDto.UnitPrice" id="unitPriceInput" />
+                     <span asp-validation-for="InvoiceDto.UnitPrice" class=" text-bg-danger"></span>
+                </div>
+
+                <div class=" col-lg-2 col-sm-4">
+                    
+                        <label class=" form-label">Total Price</label>
+                        <input class=" form-control" disabled id="totalPriceInput"/>
+                        
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+        <button type="submit" class=" btn btn-primary me-2">Submit</button>
+        <a class="btn btn-outline-primary" asp-page="/Invoices/Index"role=" button">Cancel</a>
+</form>
+
+<script>
+    function updateTotalPrice()
+    {
+        let quantity = document.getElementById("quantityInput").value;
+        let unitPrice = document.getElementById("unitPriceInput").value;
+
+        if(isNaN(quantity) || isNaN(unitPrice))
+        {
+            document.getElementById("totalPriceInput").value = "0";
+        }
+        else
+        {
+            let totalPrice = quantity * unitPrice;
+            document.getElementById("totalPriceInput").value = totalPrice.toFixed(2);
+        }
+    
+    }
+    updateTotalPrice();    
+</script>

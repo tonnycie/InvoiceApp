@@ -1,0 +1,129 @@
+﻿@page
+@model InvoiceApp.Pages.Invoices.IndexModel
+@{
+}
+
+
+
+
+
+
+<br />
+<h2>Invoices</h2>
+
+<div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+    <a class="btn btn-primary" href="/Invoices/Create">New Invoice</a>
+
+    <form method="get" class="d-flex flex-wrap gap-2 align-items-center ms-auto">
+        <input class="form-control" style="max-width:320px"
+               type="text" name="SearchTerm"
+               value="@Model.SearchTerm"
+               placeholder="Search..." />
+
+        <select class="form-select" style="max-width:140px"
+                name="PageSize" onchange="this.form.submit()">
+            <option value="5"  selected="@(Model.PageSize==5)">5</option>
+            <option value="10" selected="@(Model.PageSize==10)">10</option>
+            <option value="25" selected="@(Model.PageSize==25)">25</option>
+            <option value="50" selected="@(Model.PageSize==50)">50</option>
+            <option value="100" selected="@(Model.PageSize==100)">100</option>
+        </select>
+
+        <input type="hidden" name="PageIndex" value="1" /> @* reset to page 1 when searching/changing page size *@
+
+        <button class="btn btn-outline-primary" type="submit">Apply</button>
+        <a class="btn btn-outline-secondary" href="/Invoices/Index">Clear</a>
+    </form>
+</div>
+
+
+
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Invoice No</th>
+            <th>Status</th>
+            <th>Client</th>
+            <th>Total Price</th>
+            <th>Issue Date</th>
+            <th>Due Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody class="table-group-divider">
+        >
+        
+        @foreach (var invoice in Model.Invoices)
+        {
+            <tr>
+                <td>@invoice.Id</td>
+                <td>@invoice.Number</td>
+                <td>
+                    <span class="badge rounded-pill
+                    @(invoice.Status == "Paid" ? "bg-success" :
+                      invoice.Status == "Pending" ? "bg-warning text-dark" :
+                      "bg-secondary")">
+                    @invoice.Status
+                </span>
+                </td>
+                <td>@invoice.ClientName</td>
+                <td>@(invoice.Quantity * invoice.UnitPrice)</td>
+                <td>@invoice.IssueDate</td>
+                <td>@invoice.DueDate</td>
+                <td class="text-nowrap">
+                    <a class="btn btn-primary btn-sm me-1" href="/Invoices/Edit?id=@invoice.Id" title="Edit">
+                        <i class="bi bi-pencil-fill"></i>
+                    </a>
+
+                    <a class="btn btn-danger btn-sm icon-btn"
+                       href="/Invoices/Delete?id=@invoice.Id"
+                       title="Delete"
+                       onclick="return confirm('Are you sure you want to delete this invoice?');">
+                        <i class="bi bi-trash-fill"></i>
+                    </a>
+                </td>
+            </tr>
+            
+        }
+    </tbody>
+
+@{
+    var prevDisabled = Model.PageIndex <= 1 ? "disabled" : "";
+    var nextDisabled = Model.PageIndex >= Model.TotalPages ? "disabled" : "";
+}
+
+    <div class="d-flex align-items-center justify-content-between">
+        <div>
+            Showing page <strong>@Model.PageIndex</strong> of <strong>@Model.TotalPages</strong>
+            (Total: @Model.TotalCount)
+        </div>
+
+        <nav>
+            <ul class="pagination mb-0">
+                <li class="page-item @prevDisabled">
+                    <a class="page-link"
+                       href="?PageIndex=@(Model.PageIndex - 1)&PageSize=@Model.PageSize&SearchTerm=@Model.SearchTerm">Previous</a>
+                </li>
+
+                @* Simple page numbers (show up to 7 around current) *@
+                @{
+                    int start = Math.Max(1, Model.PageIndex - 3);
+                    int end = Math.Min(Model.TotalPages, Model.PageIndex + 3);
+                    for (int p = start; p <= end; p++)
+                    {
+                        var active = p == Model.PageIndex ? "active" : "";
+                        <li class="page-item @active">
+                            <a class="page-link"
+                               href="?PageIndex=@p&PageSize=@Model.PageSize&SearchTerm=@Model.SearchTerm">@p</a>
+                        </li>
+                    }
+                }
+
+                <li class="page-item @nextDisabled">
+                    <a class="page-link"
+                       href="?PageIndex=@(Model.PageIndex + 1)&PageSize=@Model.PageSize&SearchTerm=@Model.SearchTerm">Next</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
