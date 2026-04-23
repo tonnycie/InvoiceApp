@@ -29,3 +29,139 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+
+
+
+.hero-section {
+    
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    color: white;
+}
+
+.hero-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 0.75rem;
+    letter-spacing: -1px;
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: #CECBF6;
+    margin: 0 0 2rem;
+    display: block;
+}
+
+.btn-create {
+    background: white;
+    color: #534AB7;
+    border: none;
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+    .btn-create:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        color: #534AB7;
+    }
+
+.cards-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    max-width: 700px;
+    margin: 2.5rem auto 0;
+}
+
+.feature-card {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 12px;
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+}
+
+    .feature-card h3 {
+        color: #fff;
+        font-size: 1.05rem;
+        font-weight: 600;
+        margin: 0 0 0.4rem;
+    }
+
+    .feature-card p {
+        color: #CECBF6;
+        font-size: 0.875rem;
+        margin: 0 0 1.25rem;
+    }
+
+.btn-view {
+    display: block;
+    width: 100%;
+    background: transparent;
+    color: white;
+    border: 1.5px solid rgba(255,255,255,0.6);
+    border-radius: 8px;
+    padding: 0.55rem 1rem;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background 0.15s;
+}
+
+    .btn-view:hover {
+        background: rgba(255,255,255,0.15);
+    }
+
+html, body {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: linear-gradient(160deg, #7F77DD 0%, #534AB7 35%, #3C3489 65%, #26215C 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+footer {
+    border-top: 1px solid rgba(255,255,255,0.15);
+    color: #AFA9EC;
+}
+
+    footer a {
+        color: #CECBF6;
+    }
+
+/* Navbar - бял */
+.navbar {
+    background: #ffffff !important;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.navbar-brand, .nav-link {
+    color: #3C3489 !important;
+}
+
+    .navbar-brand:hover, .nav-link:hover {
+        color: #534AB7 !important;
+    }
+
+/* Footer */
+footer {
+    border-top: 1px solid rgba(255,255,255,0.15);
+    color: #AFA9EC;
+}
+footer a { color: #CECBF6; }
+
+  

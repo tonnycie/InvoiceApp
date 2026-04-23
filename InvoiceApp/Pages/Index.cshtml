@@ -4,7 +4,24 @@
     ViewData["Title"] = "Home page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="hero-section">
+    <h1 class="hero-title">InvoiceApp</h1>
+    <p class="hero-subtitle">Лесно управление на фактури и клиенти</p>
+    <a asp-page="/Invoices/Create" class="btn-create">Създай фактура</a>
+
+    <div class="cards-row">
+        <div class="feature-card">
+            <h3>Фактури</h3>
+            <p>Създавай и управлявай фактури бързо</p>
+            <a asp-page="/Invoices/Index" class="btn-view">Виж</a>
+        </div>
+        <div class="feature-card">
+            <h3>Отчети</h3>
+            <p>Преглеждай статистики и приходи</p>
+            <a asp-page="/Reports/Index" class="btn-view">Виж</a>
+        </div>
+    </div>
+
+
+</section>
+
