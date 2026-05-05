@@ -1,0 +1,89 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Profile";
+    ViewData["ActivePage"] = ManageNavPages.Index;
+}
+
+<div class="login-wrapper">
+    <div class="login-card" style="max-width: 520px;">
+        <h1 class="login-title">Моят профил</h1>
+        <p class="login-subtitle">Управлявай настройките на акаунта си</p>
+
+        <partial name="_StatusMessage" for="StatusMessage" />
+
+        <form id="profile-form" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Username" class="form-control login-input" placeholder="Username" disabled />
+                <label asp-for="Username">Потребителско име</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.PhoneNumber" class="form-control login-input" placeholder="Телефонен номер" />
+                <label asp-for="Input.PhoneNumber">Телефонен номер</label>
+                <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+            </div>
+
+            <button id="update-profile-button" type="submit" class="btn-create w-100">Запази</button>
+        </form>
+    </div>
+</div>
+
+<style>
+    .login-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 4rem 1rem;
+    }
+
+    .login-card {
+        background: rgba(255,255,255,0.12);
+        border: 1px solid rgba(255,255,255,0.25);
+        border-radius: 16px;
+        padding: 2.5rem 2rem;
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .login-title {
+        color: #fff;
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+        text-align: center;
+    }
+
+    .login-subtitle {
+        color: #CECBF6;
+        font-size: 0.95rem;
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .login-input {
+        background: rgba(255,255,255,0.15) !important;
+        border: 1px solid rgba(255,255,255,0.3) !important;
+        color: #fff !important;
+        border-radius: 8px;
+    }
+
+        .login-input::placeholder {
+            color: rgba(255,255,255,0.5) !important;
+        }
+
+        .login-input:focus {
+            background: rgba(255,255,255,0.2) !important;
+            box-shadow: 0 0 0 0.2rem rgba(255,255,255,0.15) !important;
+        }
+
+    .form-floating label {
+        color: rgba(255,255,255,0.7);
+    }
+</style>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

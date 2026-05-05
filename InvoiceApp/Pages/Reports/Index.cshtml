@@ -1,0 +1,124 @@
+﻿@page
+@model InvoiceApp.Pages.Reports.IndexModel
+@{
+    ViewData["Title"] = "Reports";
+}
+
+<div class="reports-wrapper">
+    <div class="hero-section pb-2">
+        <h1 class="hero-title">Отчети @DateTime.Now.Year</h1>
+        <p class="hero-subtitle">Преглед на приходите за текущата година</p>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="summary-row">
+        <div class="summary-card">
+            <div class="summary-value">@Model.TotalInvoices</div>
+            <div class="summary-label">Общо фактури</div>
+        </div>
+        <div class="summary-card">
+            <div class="summary-value">@Model.PaidInvoices</div>
+            <div class="summary-label">Платени</div>
+        </div>
+        <div class="summary-card">
+            <div class="summary-value">@Model.TotalRevenue.ToString("C")</div>
+            <div class="summary-label">Общ приход</div>
+        </div>
+    </div>
+
+    <!-- Chart -->
+    <div class="chart-card">
+        <h2 class="chart-title">Месечни приходи</h2>
+        <canvas id="revenueChart"></canvas>
+    </div>
+</div>
+
+<style>
+    .reports-wrapper {
+        padding: 1rem 0;
+    }
+
+    .summary-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+        max-width: 800px;
+        margin: 0 auto 2rem;
+    }
+
+    .summary-card {
+        background: rgba(255,255,255,0.12);
+        border: 1px solid rgba(255,255,255,0.25);
+        border-radius: 12px;
+        padding: 1.5rem;
+        text-align: center;
+    }
+
+    .summary-value {
+        color: #fff;
+        font-size: 1.8rem;
+        font-weight: 700;
+    }
+
+    .summary-label {
+        color: #CECBF6;
+        font-size: 0.9rem;
+        margin-top: 0.25rem;
+    }
+
+    .chart-card {
+        background: rgba(255,255,255,0.12);
+        border: 1px solid rgba(255,255,255,0.25);
+        border-radius: 16px;
+        padding: 2rem;
+        max-width: 900px;
+        margin: 0 auto 4rem; /* 👈 промени от "0 auto" на "0 auto 4rem" */
+    }
+
+    .chart-title {
+        color: #fff;
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+    }
+</style>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const raw = @Html.Raw(Model.MonthlyRevenueJson);
+        const labels = ["Яну", "Фев", "Мар", "Апр", "Май", "Юни", "Юли", "Авг", "Сеп", "Окт", "Ное", "Дек"];
+        const data = raw.map(x => x.revenue);
+
+        new Chart(document.getElementById("revenueChart"), {
+        type: "bar",
+        data: {
+        labels: labels,
+        datasets: [{
+        label: "Приход (лв.)",
+        data: data,
+        backgroundColor: "rgba(255,255,255,0.2)",
+        borderColor: "rgba(255,255,255,0.8)",
+        borderWidth: 2,
+        borderRadius: 6,
+        }]
+        },
+        options: {
+        responsive: true,
+        plugins: {
+        legend: { labels: { color: "#CECBF6" } }
+        },
+        scales: {
+        x: {
+        ticks: { color: "#CECBF6" },
+        grid: { color: "rgba(255,255,255,0.1)" }
+        },
+        y: {
+        ticks: { color: "#CECBF6" },
+        grid: { color: "rgba(255,255,255,0.1)" }
+        }
+        }
+        }
+        });
+    </script>
+}
